@@ -59,4 +59,14 @@ class HabitacionServiceTest {
         assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", r);
         verify(repository, never()).guardar(anyString(), anyString(), any());
     }
+
+    @Test
+    void test4_fechaNoMayorALaActual() {
+        lenient().when(fechaProvider.hoy()).thenReturn(HOY);
+
+        String r = service.registrar("101", "Rodrigo", HOY);
+
+        assertEquals("Debe ingresar una fecha valida", r);
+        verify(repository, never()).guardar(anyString(), anyString(), any());
+    }
 }
