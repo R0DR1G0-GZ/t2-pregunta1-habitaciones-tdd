@@ -1,0 +1,18 @@
+package com.hotel.service;
+
+import java.time.LocalDate;
+
+public class HabitacionService {
+
+    private final HabitacionRepository repository;
+    private final FechaProvider fechaProvider;
+
+    public HabitacionService(HabitacionRepository repository, FechaProvider fechaProvider) {
+        this.repository = repository;
+        this.fechaProvider = fechaProvider;
+    }
+
+    public String registrar(String habitacion, String cliente, LocalDate fechaReserva) {
+        return null;
+    }
+}
