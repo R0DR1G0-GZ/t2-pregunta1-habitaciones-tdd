@@ -51,4 +51,12 @@ class HabitacionServiceTest {
         assertEquals("Ingrese una habitación valida", r);
         verify(repository, never()).guardar(anyString(), anyString(), any());
     }
+
+    @Test
+    void test3_nombreConMenosDeCuatroCaracteres() {
+        String r = service.registrar("101", "Ana", HOY.plusDays(1));
+
+        assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", r);
+        verify(repository, never()).guardar(anyString(), anyString(), any());
+    }
 }
