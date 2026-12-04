@@ -4,6 +4,12 @@ import java.time.LocalDate;
 
 public class HabitacionService {
 
+    static final String MSG_OK = "El registro ha sido exitoso";
+    static final String MSG_HABITACION = "Ingrese una habitación valida";
+    static final String MSG_CLIENTE = "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+    static final String MSG_FECHA = "Debe ingresar una fecha valida";
+    static final String MSG_BLANCO = "Debe ingresar los datos requeridos";
+
     private final HabitacionRepository repository;
     private final FechaProvider fechaProvider;
 
@@ -12,22 +18,21 @@ public class HabitacionService {
         this.fechaProvider = fechaProvider;
     }
 
-
     public String registrar(String habitacion, String cliente, LocalDate fechaReserva) {
         if (estaEnBlanco(habitacion) || estaEnBlanco(cliente) || fechaReserva == null) {
-            return "Debe ingresar los datos requeridos";
+            return MSG_BLANCO;
         }
         if (!habitacionValida(habitacion)) {
-            return "Ingrese una habitación valida";
+            return MSG_HABITACION;
         }
         if (!clienteValido(cliente)) {
-            return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+            return MSG_CLIENTE;
         }
         if (!fechaReserva.isAfter(fechaProvider.hoy())) {
-            return "Debe ingresar una fecha valida";
+            return MSG_FECHA;
         }
         repository.guardar(habitacion, cliente, fechaReserva);
-        return "El registro ha sido exitoso";
+        return MSG_OK;
     }
 
     private boolean estaEnBlanco(String texto) {
