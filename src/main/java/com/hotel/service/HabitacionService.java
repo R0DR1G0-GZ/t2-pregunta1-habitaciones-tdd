@@ -20,6 +20,9 @@ public class HabitacionService {
         if (!clienteValido(cliente)) {
             return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
         }
+        if (!fechaReserva.isAfter(fechaProvider.hoy())) {
+            return "Debe ingresar una fecha valida";
+        }
         repository.guardar(habitacion, cliente, fechaReserva);
         return "El registro ha sido exitoso";
     }
