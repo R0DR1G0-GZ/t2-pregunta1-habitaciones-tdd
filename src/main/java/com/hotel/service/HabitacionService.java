@@ -14,6 +14,9 @@ public class HabitacionService {
 
 
     public String registrar(String habitacion, String cliente, LocalDate fechaReserva) {
+        if (estaEnBlanco(habitacion) || estaEnBlanco(cliente) || fechaReserva == null) {
+            return "Debe ingresar los datos requeridos";
+        }
         if (!habitacionValida(habitacion)) {
             return "Ingrese una habitación valida";
         }
@@ -25,6 +28,10 @@ public class HabitacionService {
         }
         repository.guardar(habitacion, cliente, fechaReserva);
         return "El registro ha sido exitoso";
+    }
+
+    private boolean estaEnBlanco(String texto) {
+        return texto == null || texto.trim().isEmpty();
     }
 
     private boolean habitacionValida(String habitacion) {
