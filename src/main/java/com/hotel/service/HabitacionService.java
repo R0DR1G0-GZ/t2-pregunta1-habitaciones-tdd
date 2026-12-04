@@ -12,9 +12,13 @@ public class HabitacionService {
         this.fechaProvider = fechaProvider;
     }
 
+
     public String registrar(String habitacion, String cliente, LocalDate fechaReserva) {
         if (!habitacionValida(habitacion)) {
             return "Ingrese una habitación valida";
+        }
+        if (!clienteValido(cliente)) {
+            return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
         }
         repository.guardar(habitacion, cliente, fechaReserva);
         return "El registro ha sido exitoso";
@@ -22,5 +26,9 @@ public class HabitacionService {
 
     private boolean habitacionValida(String habitacion) {
         return habitacion.matches("[123][0-9]{2}");
+    }
+
+    private boolean clienteValido(String cliente) {
+        return cliente.trim().replaceAll("[^\\p{L}]", "").length() >= 4;
     }
 }
