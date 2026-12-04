@@ -13,10 +13,14 @@ public class HabitacionService {
     }
 
     public String registrar(String habitacion, String cliente, LocalDate fechaReserva) {
-        if (!habitacion.matches("[123][0-9]{2}")) {
+        if (!habitacionValida(habitacion)) {
             return "Ingrese una habitación valida";
         }
         repository.guardar(habitacion, cliente, fechaReserva);
         return "El registro ha sido exitoso";
+    }
+
+    private boolean habitacionValida(String habitacion) {
+        return habitacion.matches("[123][0-9]{2}");
     }
 }
