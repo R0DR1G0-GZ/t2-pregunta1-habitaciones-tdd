@@ -6,12 +6,16 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+
 import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.never;
 
 @ExtendWith(MockitoExtension.class)
 class HabitacionServiceTest {
@@ -38,5 +42,13 @@ class HabitacionServiceTest {
 
         assertEquals("El registro ha sido exitoso", r);
         verify(repository, times(1)).guardar("101", "Rodrigo", HOY.plusDays(1));
+    }
+
+    @Test
+    void test2_habitacionInvalida() {
+        String r = service.registrar("401", "Rodrigo", HOY.plusDays(1));
+
+        assertEquals("Ingrese una habitación valida", r);
+        verify(repository, never()).guardar(anyString(), anyString(), any());
     }
 }
