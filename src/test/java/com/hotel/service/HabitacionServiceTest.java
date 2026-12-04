@@ -69,4 +69,12 @@ class HabitacionServiceTest {
         assertEquals("Debe ingresar una fecha valida", r);
         verify(repository, never()).guardar(anyString(), anyString(), any());
     }
+
+    @Test
+    void test5_campoEnBlanco() {
+        String r = service.registrar("", "Rodrigo", HOY.plusDays(1));
+
+        assertEquals("Debe ingresar los datos requeridos", r);
+        verify(repository, never()).guardar(anyString(), anyString(), any());
+    }
 }
