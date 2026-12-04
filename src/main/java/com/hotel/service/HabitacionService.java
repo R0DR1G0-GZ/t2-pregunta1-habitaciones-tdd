@@ -13,6 +13,7 @@ public class HabitacionService {
     }
 
     public String registrar(String habitacion, String cliente, LocalDate fechaReserva) {
-        return null;
+        repository.guardar(habitacion, cliente, fechaReserva);
+        return "El registro ha sido exitoso";
     }
 }
